@@ -1,0 +1,35 @@
+services:
+  relay:
+    build: .
+    command:
+      - "-addr"
+      - ":8080"
+      - "-db"
+      - "/data/relay.db"
+      - "-api-key"
+      - "${RELAY_API_KEY:-dev-key}"
+      - "-interval"
+      - "200ms"
+      - "-backoff-base"
+      - "500ms"
+      - "-backoff-max"
+      - "30s"
+    ports:
+      - "8080:8080"
+    volumes:
+      - relay-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  sink:
+    build: .
+    entrypoint: ["/usr/local/bin/webhook-sink"]
+    command: ["-addr", ":9099", "-secret", "local-secret", "-fail-first", "1"]
+    ports:
+      - "9099:9099"
+
+volumes:
+  relay-data:

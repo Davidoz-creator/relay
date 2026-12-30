@@ -1,0 +1,7 @@
+.git
+bin/
+relay.db*
+*.db
+*.test
+coverage.out
+.DS_Store

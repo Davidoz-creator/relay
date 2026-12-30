@@ -1,0 +1,17 @@
+# local databases
+relay.db
+relay.db-shm
+relay.db-wal
+*.db
+*.db-shm
+*.db-wal
+
+# build output
+/bin/
+*.test
+coverage.out
+
+# editors / OS
+.DS_Store
+.idea/
+.vscode/
